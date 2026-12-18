@@ -23,9 +23,18 @@ La búsqueda por nombre usa el buscador público de Steam únicamente para obten
 
 ## Instalar desde una release
 
-Cuando se publique la primera versión, los binarios estarán en [Releases](https://github.com/BackNozzle/ProtonDbCheck/releases/latest). Comprueba tu arquitectura con `uname -m` y descarga el archivo correspondiente: `protoncheck-linux-x86_64` para Intel/AMD de 64 bits o `protoncheck-linux-aarch64` para ARM64.
+La [release más reciente](https://github.com/BackNozzle/ProtonDbCheck/releases/latest) incluye binarios Linux para Intel/AMD de 64 bits (`x86_64`) y ARM64 (`aarch64`). Comprueba tu arquitectura con `uname -m` y descarga el binario correspondiente junto con `SHA256SUMS` desde la sección **Assets** de la release.
 
-Después de descargarlo, instala el binario en tu usuario, sin `sudo`:
+Opcionalmente, desde la carpeta donde descargaste ambos archivos, verifica el binario. Usa la línea que corresponda a tu arquitectura:
+
+```sh
+cd ~/Downloads
+grep ' protoncheck-linux-x86_64$' SHA256SUMS | sha256sum --check
+```
+
+Para ARM64, sustituye `x86_64` por `aarch64` en el comando. La salida debe indicar `OK`.
+
+Instala el binario en tu usuario, sin `sudo`:
 
 ```sh
 mkdir -p ~/.local/bin
@@ -33,6 +42,8 @@ install -m 755 ~/Downloads/protoncheck-linux-x86_64 ~/.local/bin/protoncheck
 ```
 
 En ARM64, sustituye el nombre del archivo por `protoncheck-linux-aarch64`. Si el comando no se encuentra, añade `~/.local/bin` al `PATH`. Para desinstalarlo, elimina `~/.local/bin/protoncheck`.
+
+La primera consulta de reportes puede descargar el export periódico de ProtonDB (aprox. 70 MB) y guardarlo en caché. Usa `--reports 0` si solo quieres consultar el resumen y no descargar reportes.
 
 ## Instalación desde el código fuente
 
@@ -55,7 +66,7 @@ Esta modalidad requiere Rust para compilar. Para la mayoría de usuarios, se rec
 
 ## Licencias y atribución de datos
 
-El código de este programa está bajo MIT. Los datos exportados de ProtonDB tienen sus propias condiciones: la base bajo [ODbL 1.0](https://opendatacommons.org/licenses/odbl/) y el contenido bajo [DbCL 1.0](https://opendatacommons.org/licenses/dbcl/). La herramienta muestra la atribución y las licencias al consultar reportes. La caché está pensada para uso personal; no se redistribuye aquí el archivo de datos. Revisa las licencias antes de publicar o compartir una base derivada.
+El código de este programa está bajo MIT (ver [LICENSE](LICENSE)). Los datos exportados de ProtonDB tienen sus propias condiciones: la base bajo [ODbL 1.0](https://opendatacommons.org/licenses/odbl/) y el contenido bajo [DbCL 1.0](https://opendatacommons.org/licenses/dbcl/). La herramienta muestra la atribución y las licencias al consultar reportes. La caché está pensada para uso personal; no se redistribuye aquí el archivo de datos. Revisa las licencias antes de publicar o compartir una base derivada.
 
 ## Limitaciones
 
