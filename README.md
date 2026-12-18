@@ -21,6 +21,19 @@ protoncheck "Hades" --reports 0
 
 La búsqueda por nombre usa el buscador público de Steam únicamente para obtener el AppID y el nombre del juego. Los reportes mostrados son de ProtonDB. Si Steam devuelve varias coincidencias, elige una de la lista. Se muestran como máximo 50 reportes por consulta.
 
+## Instalar desde una release
+
+Cuando se publique la primera versión, los binarios estarán en [Releases](https://github.com/BackNozzle/ProtonDbCheck/releases/latest). Comprueba tu arquitectura con `uname -m` y descarga el archivo correspondiente: `protoncheck-linux-x86_64` para Intel/AMD de 64 bits o `protoncheck-linux-aarch64` para ARM64.
+
+Después de descargarlo, instala el binario en tu usuario, sin `sudo`:
+
+```sh
+mkdir -p ~/.local/bin
+install -m 755 ~/Downloads/protoncheck-linux-x86_64 ~/.local/bin/protoncheck
+```
+
+En ARM64, sustituye el nombre del archivo por `protoncheck-linux-aarch64`. Si el comando no se encuentra, añade `~/.local/bin` al `PATH`. Para desinstalarlo, elimina `~/.local/bin/protoncheck`.
+
 ## Instalación desde el código fuente
 
 La herramienta funciona en Linux y no depende de Arch Linux/CachyOS. Para compilarla desde el código necesitas Rust y Cargo; el procesamiento de los exports está integrado y no requiere instalar `jq` ni `tar`:
@@ -38,7 +51,7 @@ Cargo instala el ejecutable en `~/.cargo/bin`. Añade ese directorio al `PATH` s
 cargo uninstall protoncheck
 ```
 
-Esta modalidad requiere Rust para compilar. Los binarios precompilados y una instalación más sencilla para usuarios que no desarrollan están pendientes de preparar.
+Esta modalidad requiere Rust para compilar. Para la mayoría de usuarios, se recomienda instalar el binario de una release cuando esté disponible.
 
 ## Licencias y atribución de datos
 
